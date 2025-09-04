@@ -89,7 +89,6 @@ export function AdCard({ ad, onPost, variant = 'generated' }: AdCardProps) {
               variant="primary"
               onClick={() => onPost(ad.platform)}
               className="flex-1"
-              disabled={ad.status === 'posted'}
             >
               Post to {ad.platform.charAt(0).toUpperCase() + ad.platform.slice(1)}
             </CTAButton>
