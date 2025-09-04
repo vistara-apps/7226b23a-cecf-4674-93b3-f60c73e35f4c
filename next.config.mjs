@@ -5,9 +5,7 @@ const nextConfig = {
     domains: ['localhost', 'api.openai.com'],
     unoptimized: true
   },
-  experimental: {
-    serverComponentsExternalPackages: ['pino', 'pino-pretty']
-  }
+  serverExternalPackages: ['pino', 'pino-pretty']
 };
 
 export default nextConfig;

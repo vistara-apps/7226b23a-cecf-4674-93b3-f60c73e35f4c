@@ -1,11 +1,13 @@
 import { NextRequest, NextResponse } from 'next/server';
 import OpenAI from 'openai';
 
-const openai = new OpenAI({
-  apiKey: process.env.OPENROUTER_API_KEY || process.env.OPENAI_API_KEY,
-  baseURL: "https://openrouter.ai/api/v1",
-  dangerouslyAllowBrowser: true,
-});
+function getOpenAIClient() {
+  return new OpenAI({
+    apiKey: process.env.OPENROUTER_API_KEY || process.env.OPENAI_API_KEY || 'dummy-key-for-build',
+    baseURL: "https://openrouter.ai/api/v1",
+    dangerouslyAllowBrowser: true,
+  });
+}
 
 interface GeneratedAd {
   id: string;
@@ -47,6 +49,7 @@ export async function POST(request: NextRequest) {
     // Generate text overlays for each platform
     for (const adPrompt of adPrompts) {
       try {
+        const openai = getOpenAIClient();
         const completion = await openai.chat.completions.create({
           model: 'google/gemini-2.0-flash-001',
           messages: [
@@ -112,6 +115,7 @@ function getDefaultCopy(platform: string): string {
 
 async function generateGrowthSuggestions(): Promise<string[]> {
   try {
+    const openai = getOpenAIClient();
     const completion = await openai.chat.completions.create({
       model: 'google/gemini-2.0-flash-001',
       messages: [
